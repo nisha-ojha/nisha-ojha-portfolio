@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nisha Ojha | Portfolio</title>
+  <style>
+    /* ===================== Reset ===================== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+        color: #ffffff;
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    /* ===================== Background Animation ===================== */
+    .bg-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.3;
+        animation: float 20s infinite;
+    }
+
+    .blob1 {
+        width: 400px;
+        height: 400px;
+        background: #a855f7;
+        top: -100px;
+        left: -100px;
+        animation-delay: 0s;
+    }
+
+    .blob2 {
+        width: 350px;
+        height: 350px;
+        background: #3b82f6;
+        bottom: -100px;
+        right: -100px;
+        animation-delay: 7s;
+    }
+
+    .blob3 {
+        width: 300px;
+        height: 300px;
+        background: #ec4899;
+        top: 50%;
+        left: 50%;
+        animation-delay: 14s;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translate(0, 0); }
+        33% { transform: translate(100px, -100px); }
+        66% { transform: translate(-100px, 100px); }
+    }
+
+    /* ===================== Hero Section ===================== */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        position: relative;
+    }
+
+    .hero-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 4px solid #9333ea;
+    object-fit: cover;
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+
+    .hero-content h1 {
+        font-size: 5rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+        background: linear-gradient(to right, #60a5fa, #a855f7, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .hero-content h2 {
+        font-size: 2rem;
+        color: #c4b5fd;
+        margin-bottom: 1rem;
+        animation: fadeInUp 1s ease-out 0.2s backwards;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+        color: #d1d5db;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        animation: fadeInUp 1s ease-out 0.4s backwards;
+    }
+
+    .contact-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+        animation: fadeInUp 1s ease-out 0.6s backwards;
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-primary { background: #9333ea; }
+    .btn-primary:hover { background: #7e22ce; transform: scale(1.05); }
+
+    .btn-linkedin { background: #2563eb; }
+    .btn-linkedin:hover { background: #1d4ed8; transform: scale(1.05); }
+
+    .btn-github { background: #374151; }
+    .btn-github:hover { background: #1f2937; transform: scale(1.05); }
+
+    .btn-phone { background: #16a34a; }
+    .btn-phone:hover { background: #15803d; transform: scale(1.05); }
+
+    .scroll-indicator {
+        font-size: 2rem;
+        cursor: pointer;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(10px); }
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================== Navigation ===================== */
+    nav {
+        position: sticky;
+        top: 0;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        padding: 1rem 2rem;
+        z-index: 100;
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        gap: 2rem;
+        overflow-x: auto;
+    }
+
+    .nav-btn {
+        background: none;
+        border: none;
+        color: #d1d5db;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s;
+        white-space: nowrap;
+    }
+
+    .nav-btn:hover { color: white; background: #1e293b; }
+    .nav-btn.active { background: #9333ea; color: white; }
+
+    /* ===================== Main Content ===================== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+    .section { display: none; animation: fadeIn 0.5s ease-out; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .section-title { font-size: 2.5rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+    .card { background: rgba(30,41,59,0.5); backdrop-filter: blur(10px); border: 1px solid rgba(168,85,247,0.2); border-radius: 1rem; padding: 2rem; margin-bottom: 1.5rem; transition: all 0.3s; }
+    .card:hover { border-color: rgba(168,85,247,0.4); transform: translateY(-5px); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .icon-card { background: rgba(15,23,42,0.5); padding: 1.5rem; border-radius: 0.75rem; border: 1px solid rgba(168,85,247,0.1); }
+    .icon-card h3 { font-size: 1.3rem; margin: 1rem 0 0.5rem; }
+    .icon-card p { color: #9ca3af; font-size: 0.95rem; }
+    .job-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem; }
+    .job-title { color: #c4b5fd; font-size: 1.5rem; font-weight: bold; }
+    .job-company { font-size: 1.2rem; color: #d1d5db; }
+    .job-period { color: #9ca3af; }
+    .achievements { list-style: none; margin-top: 1rem; }
+    .achievements li { color: #d1d5db; padding: 0.5rem 0; display: flex; gap: 1rem; }
+    .achievements li:before { content:"▹"; color:#a855f7; font-weight:bold; }
+    .project-card { background: rgba(30,41,59,0.5); border: 1px solid rgba(168,85,247,0.2); border-radius: 1rem; padding: 2rem; transition: all 0.3s; }
+    .project-card:hover { border-color: rgba(168,85,247,0.4); transform: scale(1.03); }
+    .project-title { color: #c4b5fd; font-size: 1.5rem; margin-bottom: 1rem; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .tag { background: rgba(147,51,234,0.3); color:#c4b5fd; padding:0.4rem 0.8rem; border-radius:1rem; font-size:0.85rem; }
+    .highlights { list-style:none; margin-top:1rem; }
+    .highlights li { color:#d1d5db; padding:0.3rem 0; font-size:0.9rem; display:flex; gap:0.5rem; }
+    .highlights li:before { content:"✓"; color:#a855f7; }
+    .skills-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .skill-category { background: rgba(30,41,59,0.5); border:1px solid rgba(168,85,247,0.2); border-radius:1rem; padding:2rem; }
+    .skill-category h3 { color:#c4b5fd; font-size:1.5rem; margin-bottom:1rem; }
+    .skill-items { display:flex; flex-wrap:wrap; gap:0.5rem; }
+    .skill-item { background: rgba(15,23,42,0.5); border:1px solid rgba(168,85,247,0.2); padding:0.5rem 1rem; border-radius:0.5rem; color:#d1d5db; transition: all 0.3s; }
+    .skill-item:hover { border-color: rgba(168,85,247,0.4); }
+    .achievement-box { background: linear-gradient(to right, rgba(88,28,135,0.3), rgba(30,64,175,0.3)); border:1px solid rgba(168,85,247,0.2); border-radius:1rem; padding:1.5rem; margin-top:2rem; }
+    .achievement-box h3 { font-size:1.3rem; margin:0.5rem 0; }
+    footer { background: rgba(15,23,42,0.5); backdrop-filter: blur(10px); border-top:1px solid rgba(168,85,247,0.2); padding:2rem; text-align:center; }
+    .footer-links { display:flex; justify-content:center; gap:2rem; margin:1rem 0; }
+    .footer-links a { color:#9ca3af; text-decoration:none; transition: color 0.3s; }
+    .footer-links a:hover { color:#a855f7; }
+    /* Responsive */
+    @media(max-width:768px) {
+        .hero-content h1 { font-size:3rem; }
+        .hero-content h2 { font-size:1.5rem; }
+        .section-title { font-size:2rem; }
+        .job-header { flex-direction:column; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Background animation -->
+<div class="bg-animation">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content" style="display:flex; flex-direction:row; align-items:center; gap:2rem; flex-wrap:wrap;">
+        <img src="My_Photo.jpeg" alt="Nisha Ojha" class="hero-photo">
+        <h1>Nisha Ojha</h1>
+        <h2>ML Engineer & Data Analyst</h2>
+        <p>Transforming data into actionable insights through machine learning and intelligent automation</p>
+        <div class="contact-buttons">
+            <a href="mailto:its.nishaojha@gmail.com" class="btn btn-primary">📧 Email</a>
+            <a href="https://linkedin.com/in/nisha-ojha" target="_blank" class="btn btn-linkedin">💼 LinkedIn</a>
+            <a href="https://github.com/its-nishaojha" target="_blank" class="btn btn-github">💻 GitHub</a>
+            <a href="tel:+6000133917" class="btn btn-phone">📱 Call</a>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </div>
+</section>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-container">
+        <button class="nav-btn active" onclick="showSection('about')">About</button>
+        <button class="nav-btn" onclick="showSection('experience')">Experience</button>
+        <button class="nav-btn" onclick="showSection('projects')">Projects</button>
+        <button class="nav-btn" onclick="showSection('skills')">Skills</button>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container">
+    <!-- About -->
+    <section id="about" class="section active">
+        <h2 class="section-title">🎓 About Me</h2>
+        <div class="card">
+            <p>I'm a passionate ML Engineer and Data Analyst with expertise in building intelligent systems that solve real-world problems. Delivered projects impacting 500K+ users.</p>
+            <div class="about-grid">
+                <div class="icon-card">
+                    <div>🧠</div>
+                    <h3>ML Expertise</h3>
+                    <p>Classification, regression, ensemble methods, churn prediction, fraud detection.</p>
+                </div>
+                <div class="icon-card">
+                    <div>📊</div>
+                    <h3>Data Analytics</h3>
+                    <p>Real-time dashboards, automated pipelines, actionable insights from large-scale datasets.</p>
+                </div>
+            </div>
+            <div class="achievement-box">
+                <div>🏆</div>
+                <h3>Achievement</h3>
+                <p>Completed Effective Altruism - AI Safety Introductory Fellowship.</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3>🎓 Education</h3>
+            <div style="border-left: 2px solid #a855f7; padding-left:1rem;">
+                <h4>B.Tech in Information Technology</h4>
+                <p style="color:#c4b5fd;">Gauhati University Institute of Science and Technology</p>
+                <p style="color:#9ca3af;">Aug 2017 – Sept 2021 | Assam</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section">
+        <h2 class="section-title">💼 Work Experience</h2>
+        <div class="card">
+            <div class="job-header">
+                <div>
+                    <div class="job-title">Data Analyst</div>
+                    <div class="job-company">Samarth e-Gov, Ministry of Education</div>
+                </div>
+                <div class="job-period">Apr 2024 – Present</div>
+            </div>
+            <ul class="achievements">
+                <li>Developed 15+ real-time Grafana dashboards monitoring 500K+ student records across 28 states</li>
+                <li>Automated reporting pipelines reducing manual effort by 30%</li>
+                <li>Performed EDA and anomaly detection on large-scale datasets</li>
+                <li>Deployed data processing scripts on AWS (EC2/S3)</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="job-header">
+                <div>
+                    <div class="job-title">Python Developer</div>
+                    <div class="job-company">Zuptek Infotech</div>
+                </div>
+                <div class="job-period">May 2022 – Feb 2024</div>
+            </div>
+            <ul class="achievements">
+                <li>Reduced manual processing time by 40% through automation scripts</li>
+                <li>Integrated RESTful APIs for improved system communication</li>
+                <li>Optimized data workflows and reduced processing latency</li>
+                <li>Deployed automation workflows on AWS infrastructure</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="job-header">
+                <div>
+                    <div class="job-title">Frontend Developer</div>
+                    <div class="job-company">Elite Contrivers</div>
+                </div>
+                <div class="job-period">Oct 2021 – Apr 2022</div>
+            </div>
+            <ul class="achievements">
+                <li>Developed responsive user interfaces using HTML, CSS, JavaScript</li>
+                <li>Customized Shopify themes for enhanced user experience</li>
+                <li>Optimized UI performance and reduced page load times</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+        <h2 class="section-title">🚀 Projects</h2>
+        <div class="grid">
+            <div class="project-card">
+                <div class="project-title">Student Attendance Prediction</div>
+                <div class="tech-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Scikit-Learn</span>
+                    <span class="tag">Pandas</span>
+                </div>
+                <ul class="highlights">
+                    <li>Built a predictive model achieving 87% accuracy for student attendance</li>
+                    <li>Automated preprocessing and feature engineering pipelines</li>
+                </ul>
+            </div>
+            <div class="project-card">
+                <div class="project-title">Fraud Detection System</div>
+                <div class="tech-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Machine Learning</span>
+                    <span class="tag">AWS</span>
+                </div>
+                <ul class="highlights">
+                    <li>Implemented anomaly detection using Random Forest and Isolation Forest</li>
+                    <li>Created automated reporting dashboards for finance team</li>
+                </ul>
+            </div>
+            <div class="project-card">
+                <div class="project-title">Sales Dashboard</div>
+                <div class="tech-tags">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Data Visualization</span>
+                </div>
+                <ul class="highlights">
+                    <li>Developed interactive dashboards tracking sales performance metrics</li>
+                    <li>Integrated SQL backend for real-time analytics</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+        <h2 class="section-title">🛠 Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Languages & Tools</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Python</span>
+                    <span class="skill-item">SQL</span>
+                    <span class="skill-item">Git</span>
+                    <span class="skill-item">Power BI</span>
+                    <span class="skill-item">Tableau</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Machine Learning</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Scikit-Learn</span>
+                    <span class="skill-item">Pandas</span>
+                    <span class="skill-item">NumPy</span>
+                    <span class="skill-item">Classification & Regression</span>
+                    <span class="skill-item">Ensemble Methods</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Soft Skills</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Problem Solving</span>
+                    <span class="skill-item">Communication</span>
+                    <span class="skill-item">Team Collaboration</span>
+                    <span class="skill-item">Analytical Thinking</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 Nisha Ojha. All rights reserved.</p>
+    <div class="footer-links">
+        <a href="https://github.com/its-nishaojha" target="_blank">💻 GitHub</a>
+        <a href="https://linkedin.com/in/nisha-ojha" target="_blank">💼 LinkedIn</a>
+        <a href="mailto:its.nishaojha@gmail.com">📧 Email</a>
+    </div>
+</footer>
+
+<script>
+function showSection(id) {
+    // hide all sections
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    // show selected section
+    document.getElementById(id).classList.add('active');
+    // nav active button
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
