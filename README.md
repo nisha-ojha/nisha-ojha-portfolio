@@ -1,8 +1,7 @@
 # Nisha Ojha — Data Scientist & Data Analyst
 
-**Hi! I’m Nisha Ojha, an aspiring Data Scientist with practical experience in Python, machine learning, and exploratory data analysis. 
+Hi! I’m Nisha Ojha, an aspiring Data Scientist with practical experience in Python, machine learning, and exploratory data analysis. 
 Currently working as a Data Analyst on large-scale education data for Project Samarth eGov (Ministry of Education), I build dashboards, automate data pipelines, and develop ML-ready datasets to drive data-informed decisions.
-**---
 
 ## Skills
 
